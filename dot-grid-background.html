@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improved Dot Grid Background</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dot-grid {
+            position: absolute;
+            inset: 0;
+            opacity: 0.08;
+            transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            will-change: opacity, transform;
+        }
+
+        .container:hover .dot-grid {
+            opacity: 0.15;
+        }
+
+        .dot-grid-animated {
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.9) 1px, transparent 0px),
+                radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.4) 2px, transparent 0px);
+            background-size: 24px 24px, 48px 48px;
+            background-position: 0 0, 12px 12px;
+            animation: gridFloat 20s ease-in-out infinite;
+        }
+
+        .dot-grid-dense {
+            background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0px);
+            background-size: 16px 16px;
+        }
+
+        .dot-grid-large {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.8) 2px, transparent 0px);
+            background-size: 32px 32px;
+        }
+
+        .dot-grid-diagonal {
+            background-image: 
+                radial-gradient(circle at 1px 1px, white 1px, transparent 0px);
+            background-size: 24px 24px;
+            transform: rotate(45deg) scale(1.414);
+            transform-origin: center;
+        }
+
+        @keyframes gridFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(-2px, -2px) scale(1.02);
+            }
+            50% {
+                transform: translate(2px, -1px) scale(1.01);
+            }
+            75% {
+                transform: translate(-1px, 2px) scale(1.02);
+            }
+        }
+
+        @keyframes gridPulse {
+            0%, 100% {
+                opacity: 0.08;
+            }
+            50% {
+                opacity: 0.12;
+            }
+        }
+
+        .content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e5e7eb;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .style-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .style-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .style-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+            transform: translateY(-1px);
+        }
+
+        .style-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .demo-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .demo-grid {
+            height: 200px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dot-grid dot-grid-animated" id="dotGrid"></div>
+        
+        <div class="content">
+            <h1>Dot Grid Background</h1>
+            <p style="color: #6b7280; margin-bottom: 2rem;">
+                Interactive dot grid background with customizable styles and animations
+            </p>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label for="opacitySlider">Opacity</label>
+                    <input type="range" id="opacitySlider" min="0" max="30" value="8">
+                    <div class="value-display" id="opacityValue">0.08</div>
+                </div>
+                
+                <div class="control-group">
+                    <label for="sizeSlider">Grid Size</label>
+                    <input type="range" id="sizeSlider" min="8" max="64" value="24" step="8">
+                    <div class="value-display" id="sizeValue">24px</div>
+                </div>
+                
+                <div class="control-group">
+                    <label>Grid Style</label>
+                    <div class="style-buttons">
+                        <button class="style-btn active" data-style="animated">Animated</button>
+                        <button class="style-btn" data-style="dense">Dense</button>
+                        <button class="style-btn" data-style="large">Large</button>
+                        <button class="style-btn" data-style="diagonal">Diagonal</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h3 style="font-size: 1.125rem; margin-bottom: 1rem;">Preview</h3>
+                <div class="demo-grid">
+                    <div class="dot-grid dot-grid-animated" id="demoGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dotGrid = document.getElementById('dotGrid');
+        const demoGrid = document.getElementById('demoGrid');
+        const opacitySlider = document.getElementById('opacitySlider');
+        const sizeSlider = document.getElementById('sizeSlider');
+        const opacityValue = document.getElementById('opacityValue');
+        const sizeValue = document.getElementById('sizeValue');
+        const styleButtons = document.querySelectorAll('.style-btn');
+        
+        let currentStyle = 'animated';
+        
+        function updateOpacity() {
+            const opacity = opacitySlider.value / 100;
+            dotGrid.style.opacity = opacity;
+            demoGrid.style.opacity = opacity;
+            opacityValue.textContent = opacity.toFixed(2);
+        }
+        
+        function updateSize() {
+            const size = sizeSlider.value;
+            dotGrid.style.backgroundSize = `${size}px ${size}px`;
+            demoGrid.style.backgroundSize = `${size}px ${size}px`;
+            sizeValue.textContent = `${size}px`;
+        }
+        
+        function setStyle(style) {
+            // Remove all style classes
+            dotGrid.className = 'dot-grid';
+            demoGrid.className = 'dot-grid';
+            
+            // Add new style class
+            const styleClass = `dot-grid-${style}`;
+            dotGrid.classList.add(styleClass);
+            demoGrid.classList.add(styleClass);
+            
+            // Update button states
+            styleButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.style === style);
+            });
+            
+            currentStyle = style;
+            
+            // Reset size based on style
+            if (style === 'dense') {
+                sizeSlider.value = 16;
+            } else if (style === 'large') {
+                sizeSlider.value = 32;
+            } else {
+                sizeSlider.value = 24;
+            }
+            updateSize();
+        }
+        
+        // Event listeners
+        opacitySlider.addEventListener('input', updateOpacity);
+        sizeSlider.addEventListener('input', updateSize);
+        
+        styleButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                setStyle(btn.dataset.style);
+            });
+        });
+        
+        // Initialize
+        updateOpacity();
+        updateSize();
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp' && e.ctrlKey) {
+                e.preventDefault();
+                opacitySlider.value = Math.min(30, parseInt(opacitySlider.value) + 2);
+                updateOpacity();
+            } else if (e.key === 'ArrowDown' && e.ctrlKey) {
+                e.preventDefault();
+                opacitySlider.value = Math.max(0, parseInt(opacitySlider.value) - 2);
+                updateOpacity();
+            }
+        });
+        
+        // Performance optimization: Reduce animations on low-end devices
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            dotGrid.style.animation = 'none';
+            demoGrid.style.animation = 'none';
+        }
+    </script>
+</body>
+</html>

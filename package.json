@@ -1,6 +1,23 @@
 {
+  "name": "valustrat-monorepo",
+  "private": true,
+  "description": "ValuStrat monorepo — marketing website",
+  "workspaces": [
+    "v"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=valustrat",
+    "build": "npm run build --workspace=valustrat",
+    "lint": "npm run lint --workspace=valustrat",
+    "typecheck": "npm run typecheck --workspace=valustrat",
+    "test": "npm run test --workspace=valustrat",
+    "preview": "npm run preview --workspace=valustrat"
+  },
   "dependencies": {
     "gsap": "^3.14.2",
     "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/three": "^0.183.1"
   }
 }
